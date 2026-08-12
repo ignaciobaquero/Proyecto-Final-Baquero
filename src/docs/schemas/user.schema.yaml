@@ -1,0 +1,65 @@
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: ID autogenerado de Mongo
+          example: 6512f1a2b3c4d5e6f7081234
+        first_name:
+          type: string
+          description: Nombre del usuario
+          example: Ignacio
+        last_name:
+          type: string
+          description: Apellido del usuario
+          example: Baquero
+        email:
+          type: string
+          description: Email único del usuario
+          example: ignacio@example.com
+        password:
+          type: string
+          description: Password hasheado del usuario
+          example: $2b$10$hashedpassword
+        role:
+          type: string
+          description: Rol del usuario
+          default: user
+          example: user
+        pets:
+          type: array
+          description: Mascotas asociadas al usuario
+          items:
+            type: object
+            properties:
+              _id:
+                type: string
+                example: 6512f1a2b3c4d5e6f7089999
+    UserUpdate:
+      type: object
+      properties:
+        first_name:
+          type: string
+          example: Ignacio
+        last_name:
+          type: string
+          example: Baquero
+        email:
+          type: string
+          example: ignacio@example.com
+  responses:
+    UserNotFound:
+      description: El usuario no fue encontrado
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: error
+              error:
+                type: string
+                example: User not found
